@@ -22,7 +22,7 @@ public class GiftSpawner : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.Instance.IsGameOver) return;
+        if (!GameManager.Instance.IsPlaying) return;
 
         elapsed += Time.deltaTime;
         timer -= Time.deltaTime;
