@@ -3,10 +3,12 @@ using UnityEngine;
 public class GiftSpawner : MonoBehaviour
 {
     [SerializeField] private Gift[] giftPrefabs;
+    [SerializeField] private Gift badPrefab;
+    [SerializeField, Range(0f, 1f)] private float badChance = 0.25f;
     [SerializeField] private float startInterval = 1.4f;
     [SerializeField] private float minInterval = 0.5f;
-    [SerializeField] private float startSpeed = 3f;
-    [SerializeField] private float maxSpeed = 8f;
+    [SerializeField] private float startSpeed = 5f;
+    [SerializeField] private float maxSpeed = 12f;
     [SerializeField] private float rampTime = 60f;
     [SerializeField] private float margin = 0.7f;
 
@@ -29,7 +31,9 @@ public class GiftSpawner : MonoBehaviour
         if (timer > 0f) return;
 
         float difficulty = Mathf.Clamp01(elapsed / rampTime);
-        Gift prefab = giftPrefabs[Random.Range(0, giftPrefabs.Length)];
+        Gift prefab = Random.value < badChance
+            ? badPrefab
+            : giftPrefabs[Random.Range(0, giftPrefabs.Length)];
         Vector3 pos = new Vector3(Random.Range(-limit, limit), transform.position.y, 0f);
         Instantiate(prefab, pos, Quaternion.identity)
             .Launch(Mathf.Lerp(startSpeed, maxSpeed, difficulty));

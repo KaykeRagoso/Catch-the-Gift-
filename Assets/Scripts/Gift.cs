@@ -4,6 +4,7 @@ using UnityEngine;
 public class Gift : MonoBehaviour
 {
     [SerializeField] private int points = 1;
+    [SerializeField] private bool isBad;
 
     private float bottom;
     private bool done;
@@ -23,7 +24,7 @@ public class Gift : MonoBehaviour
     {
         if (done || transform.position.y > bottom) return;
         done = true;
-        GameManager.Instance.LoseLife();
+        if (!isBad) GameManager.Instance.LoseLife();
         Destroy(gameObject);
     }
 
@@ -31,7 +32,8 @@ public class Gift : MonoBehaviour
     {
         if (done) return;
         done = true;
-        GameManager.Instance.AddScore(points);
+        if (isBad) GameManager.Instance.LoseLife();
+        else GameManager.Instance.AddScore(points);
         Destroy(gameObject);
     }
 }

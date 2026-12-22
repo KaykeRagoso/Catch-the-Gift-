@@ -4,12 +4,15 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerCatcher : MonoBehaviour
 {
-    [SerializeField] private float speed = 10f;
+    [SerializeField] private float initialMoveSpeed = 12f;
+    [SerializeField] private float maxMoveSpeed = 18f;
+    [SerializeField] private float rampTime = 60f;
     [SerializeField] private float margin = 0.7f;
 
     private Rigidbody2D rb;
     private float input;
     private float limit;
+    private float elapsed;
 
     private void Awake()
     {
@@ -29,6 +32,9 @@ public class PlayerCatcher : MonoBehaviour
 
     private void FixedUpdate()
     {
+        elapsed += Time.fixedDeltaTime;
+        float speed = Mathf.Lerp(initialMoveSpeed, maxMoveSpeed, elapsed / rampTime);
+
         Vector2 pos = rb.position;
         pos.x = Mathf.Clamp(pos.x + input * speed * Time.fixedDeltaTime, -limit, limit);
         rb.MovePosition(pos);
