@@ -543,7 +543,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 720, y: 400}
+  m_AnchoredPosition: {x: 460, y: 400}
   m_SizeDelta: {x: 64, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &166941980
@@ -618,7 +618,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 660, y: 400}
+  m_AnchoredPosition: {x: 380, y: 400}
   m_SizeDelta: {x: 64, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &210831580
@@ -1322,10 +1322,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc1959378df268420a9d7c46c226f114, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  music: {fileID: 8300000, guid: f48c7fb4288a7a712884eb9b4ea25661, type: 3}
-  catchSound: {fileID: 8300000, guid: c8243bc3f9b75df19aac9ac7e3e56c79, type: 3}
-  hurtSound: {fileID: 8300000, guid: b03a5ad16d5d2aa41ad5e5c50d18a7b7, type: 3}
-  gameOverSound: {fileID: 8300000, guid: 869c7c13c454a75888b24b7bea4a6221, type: 3}
+  music: {fileID: 8300000, guid: c2095b1ea5469411498efdf506479b76, type: 3}
+  catchSound: {fileID: 8300000, guid: 7dc75103502960887838b2d9a62a6596, type: 3}
+  hurtSound: {fileID: 8300000, guid: d4d738554a4c92eb1bedf203689f29fa, type: 3}
+  gameOverSound: {fileID: 8300000, guid: 3589e32fbaaa41e459d20ef817b89735, type: 3}
   musicVolume: 0.4
 --- !u!4 &524996962
 Transform:
@@ -2181,7 +2181,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -860, y: 400}
+  m_AnchoredPosition: {x: -400, y: 400}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1255891583
@@ -2356,7 +2356,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 600, y: 400}
+  m_AnchoredPosition: {x: 300, y: 400}
   m_SizeDelta: {x: 64, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1336451555

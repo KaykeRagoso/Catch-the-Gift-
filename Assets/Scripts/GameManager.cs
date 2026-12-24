@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Game")]
     [SerializeField] private int lives = 3;
+    [SerializeField] private int giftsPerExtraLife = 10;
 
     [Header("Screens")]
     [SerializeField] private GameObject menuPanel;
@@ -39,6 +40,7 @@ public class GameManager : MonoBehaviour
 
     private State state;
     private int score;
+    private int giftsCaught;
 
     public bool IsPlaying => state == State.Playing;
 
@@ -75,6 +77,12 @@ public class GameManager : MonoBehaviour
         if (!IsPlaying) return;
 
         score += points;
+        giftsCaught++;
+
+        // Reward every N catches, capped by the number of hearts on screen.
+        if (giftsCaught % giftsPerExtraLife == 0 && lives < heartImages.Length)
+            lives++;
+
         AudioManager.Instance.PlayCatch();
         UpdateUI();
     }
