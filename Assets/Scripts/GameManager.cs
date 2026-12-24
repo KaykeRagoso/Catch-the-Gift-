@@ -2,28 +2,39 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
+/// <summary>
+/// Controls the game flow (menu, gameplay, game over), score and lives.
+/// </summary>
 public class GameManager : MonoBehaviour
 {
     private enum State { Menu, Playing, GameOver }
 
     public static GameManager Instance { get; private set; }
 
-    [Header("Jogo")]
+    [Header("Game")]
     [SerializeField] private int lives = 3;
 
-    [Header("Telas")]
+    [Header("Screens")]
     [SerializeField] private GameObject menuPanel;
     [SerializeField] private GameObject hudPanel;
     [SerializeField] private GameObject gameOverPanel;
 
-    [Header("Textos")]
+    [Header("Texts")]
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text livesText;
     [SerializeField] private TMP_Text finalScoreText;
     [SerializeField] private TMP_Text bestScoreText;
 
-    private const string BestKey = "BestScore";
+    [Header("Hearts")]
+    [SerializeField] private Image[] heartImages;
+    [SerializeField] private Sprite fullHeart;
+    [SerializeField] private Sprite emptyHeart;
+
+    private const string BestScoreKey = "BestScore";
+
+    // Static so it survives the scene reload and lets "Restart" skip the menu.
     private static bool skipMenu;
 
     private State state;
@@ -41,14 +52,14 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        Keyboard k = Keyboard.current;
-        if (k == null) return;
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return;
 
-        if (state == State.GameOver && k.rKey.wasPressedThisFrame)
+        if (state == State.GameOver && keyboard.rKey.wasPressedThisFrame)
             Restart();
     }
 
-    // Botões
+    // UI button callbacks
     public void Play() => SetState(State.Playing);
 
     public void Restart()
@@ -62,6 +73,7 @@ public class GameManager : MonoBehaviour
     public void AddScore(int points)
     {
         if (!IsPlaying) return;
+
         score += points;
         UpdateUI();
     }
@@ -69,22 +81,26 @@ public class GameManager : MonoBehaviour
     public void LoseLife()
     {
         if (!IsPlaying) return;
+
         lives--;
         UpdateUI();
+
         if (lives <= 0) EndGame();
     }
 
+    // Saves the best score locally and shows the results screen.
     private void EndGame()
     {
-        int best = Mathf.Max(score, PlayerPrefs.GetInt(BestKey, 0));
-        PlayerPrefs.SetInt(BestKey, best);
+        int best = Mathf.Max(score, PlayerPrefs.GetInt(BestScoreKey, 0));
+        PlayerPrefs.SetInt(BestScoreKey, best);
         PlayerPrefs.Save();
 
-        finalScoreText.text = $"Você pegou {score} presentes!";
-        bestScoreText.text = $"Recorde: {best}";
+        finalScoreText.text = $"You caught {score} GIFTS!";
+        bestScoreText.text = $"Best: {best}";
         SetState(State.GameOver);
     }
 
+    // Single place that changes state, so panels and time scale stay in sync.
     private void SetState(State newState)
     {
         state = newState;
@@ -101,7 +117,10 @@ public class GameManager : MonoBehaviour
 
     private void UpdateUI()
     {
-        scoreText.text = $"Presentes: {score}";
-        livesText.text = $"Vidas: {lives}";
+        scoreText.text = $"GIFTS: {score}";
+        livesText.text = $"LIVES: {lives}";
+
+        for (int i = 0; i < heartImages.Length; i++)
+            heartImages[i].sprite = i < lives ? fullHeart : emptyHeart;
     }
 }

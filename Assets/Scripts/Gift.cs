@@ -1,18 +1,21 @@
 using UnityEngine;
 
+/// <summary>
+/// A falling object: either a gift to catch or a bad item (coal) to avoid.
+/// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public class Gift : MonoBehaviour
 {
     [SerializeField] private int points = 1;
     [SerializeField] private bool isBad;
 
-    private float bottom;
-    private bool done;
+    private float bottomLimit;
+    private bool isResolved; // prevents counting the same object twice
 
     private void Awake()
     {
         Camera cam = Camera.main;
-        bottom = cam.transform.position.y - cam.orthographicSize - 1f;
+        bottomLimit = cam.transform.position.y - cam.orthographicSize - 1f;
     }
 
     public void Launch(float fallSpeed)
@@ -22,18 +25,25 @@ public class Gift : MonoBehaviour
 
     private void Update()
     {
-        if (done || transform.position.y > bottom) return;
-        done = true;
+        if (isResolved || transform.position.y > bottomLimit) return;
+
+        // Only a missed gift costs a life; dodged coal is fine.
         if (!isBad) GameManager.Instance.LoseLife();
-        Destroy(gameObject);
+        Resolve();
     }
 
     public void Catch()
     {
-        if (done) return;
-        done = true;
+        if (isResolved) return;
+
         if (isBad) GameManager.Instance.LoseLife();
         else GameManager.Instance.AddScore(points);
+        Resolve();
+    }
+
+    private void Resolve()
+    {
+        isResolved = true;
         Destroy(gameObject);
     }
 }

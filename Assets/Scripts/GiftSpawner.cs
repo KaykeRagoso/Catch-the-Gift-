@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Spawns falling objects and increases the difficulty over time.
+/// </summary>
 public class GiftSpawner : MonoBehaviour
 {
     [SerializeField] private Gift[] giftPrefabs;
@@ -14,12 +17,12 @@ public class GiftSpawner : MonoBehaviour
 
     private float elapsed;
     private float timer;
-    private float limit;
+    private float horizontalLimit;
 
     private void Awake()
     {
         Camera cam = Camera.main;
-        limit = cam.orthographicSize * cam.aspect - margin;
+        horizontalLimit = cam.orthographicSize * cam.aspect - margin;
     }
 
     private void Update()
@@ -30,14 +33,21 @@ public class GiftSpawner : MonoBehaviour
         timer -= Time.deltaTime;
         if (timer > 0f) return;
 
+        // Difficulty goes from 0 to 1 and drives both fall speed and spawn rate.
         float difficulty = Mathf.Clamp01(elapsed / rampTime);
+        Spawn(Mathf.Lerp(startSpeed, maxSpeed, difficulty));
+        timer = Mathf.Lerp(startInterval, minInterval, difficulty);
+    }
+
+    private void Spawn(float fallSpeed)
+    {
         Gift prefab = Random.value < badChance
             ? badPrefab
             : giftPrefabs[Random.Range(0, giftPrefabs.Length)];
-        Vector3 pos = new Vector3(Random.Range(-limit, limit), transform.position.y, 0f);
-        Instantiate(prefab, pos, Quaternion.identity)
-            .Launch(Mathf.Lerp(startSpeed, maxSpeed, difficulty));
 
-        timer = Mathf.Lerp(startInterval, minInterval, difficulty);
+        float x = Random.Range(-horizontalLimit, horizontalLimit);
+        Vector3 position = new Vector3(x, transform.position.y, 0f);
+
+        Instantiate(prefab, position, Quaternion.identity).Launch(fallSpeed);
     }
 }
