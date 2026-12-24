@@ -75,6 +75,7 @@ public class GameManager : MonoBehaviour
         if (!IsPlaying) return;
 
         score += points;
+        AudioManager.Instance.PlayCatch();
         UpdateUI();
     }
 
@@ -86,6 +87,7 @@ public class GameManager : MonoBehaviour
         UpdateUI();
 
         if (lives <= 0) EndGame();
+        else AudioManager.Instance.PlayHurt();
     }
 
     // Saves the best score locally and shows the results screen.
@@ -95,8 +97,9 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt(BestScoreKey, best);
         PlayerPrefs.Save();
 
-        finalScoreText.text = $"You caught {score} GIFTS!";
+        finalScoreText.text = $"You caught {score} gifts!";
         bestScoreText.text = $"Best: {best}";
+        AudioManager.Instance.PlayGameOver();
         SetState(State.GameOver);
     }
 
@@ -117,8 +120,8 @@ public class GameManager : MonoBehaviour
 
     private void UpdateUI()
     {
-        scoreText.text = $"GIFTS: {score}";
-        livesText.text = $"LIVES: {lives}";
+        scoreText.text = $"Gifts: {score}";
+        livesText.text = $"Lives: {lives}";
 
         for (int i = 0; i < heartImages.Length; i++)
             heartImages[i].sprite = i < lives ? fullHeart : emptyHeart;
